@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports & Analytics | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .report-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .report-card h3 {
+            color: #4dd0e1;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .export-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-export {
+            padding: 10px 20px;
+            background: rgba(63, 81, 181, 0.5);
+            border: 1px solid #3f51b5;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-export:hover {
+            background: #3f51b5;
+            transform: translateY(-2px);
+        }
+
+        .summary-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mini-stat {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .mini-stat span {
+            display: block;
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .mini-stat b {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+    </style>
+</head>
+<body onload="initCharts()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Analytics Admin | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="reports.html" class="active"><i class="fa fa-file-alt"></i> Reports</a>
+            <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2><i class="fa fa-chart-line"></i> System Insights & Reports</h2>
+                <div class="export-section">
+                    <button class="btn-export" onclick="window.print()"><i class="fa fa-file-pdf"></i> Export PDF</button>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3><i class="fa fa-clock"></i> Weekly Attendance Trends</h3>
+                    <canvas id="attendanceChart" height="250"></canvas>
+                    <div class="summary-mini-grid">
+                        <div class="mini-stat"><span>Avg. Check-in</span><b>09:15 AM</b></div>
+                        <div class="mini-stat"><span>Punctuality</span><b>94%</b></div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3><i class="fa fa-pie-chart"></i> Staff Distribution</h3>
+                    <canvas id="deptChart" height="250"></canvas>
+                    <div class="summary-mini-grid">
+                        <div class="mini-stat"><span>Largest Dept</span><b>IT</b></div>
+                        <div class="mini-stat"><span>New Hires</span><b>+4</b></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function initCharts() {
+            // Shared Chart Config
+            Chart.defaults.color = 'rgba(255,255,255,0.7)';
+            Chart.defaults.font.family = "'Segoe UI', sans-serif";
+
+            // 1. Attendance Line Chart
+            new Chart(document.getElementById('attendanceChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+                    datasets: [{
+                        label: 'Present Employees',
+                        data: [38, 42, 35, 40, 39],
+                        borderColor: '#4dd0e1',
+                        backgroundColor: 'rgba(77, 208, 225, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { 
+                    responsive: true,
+                    scales: { y: { grid: { color: 'rgba(255,255,255,0.1)' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // 2. Department Pie Chart
+            new Chart(document.getElementById('deptChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['IT', 'HR', 'Finance', 'Marketing'],
+                    datasets: [{
+                        data: [15, 5, 8, 12],
+                        backgroundColor: ['#3f51b5', '#4dd0e1', '#fbc02d', '#e53935'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { 
+                    responsive: true,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

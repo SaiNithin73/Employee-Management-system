@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Employee Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="admin dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4"> </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar admin-topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> System Administrator | 
+            <a href="logout.html" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar admin-sidebar">
+            <a href="admin dashboard.html" class="active"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="reports.html"><i class="fa fa-file-invoice"></i> Reports</a>
+            <a href="admin-analytics.html"><i class="fa fa-cog"></i> Analytics</a>
+            <a href="admin-task.html"><i class="fa fa-tasks"></i> Task Management</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header admin-header">
+                <h2><i class="fa fa-tachometer-alt"></i> Administrative Command Center</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card a-blue">Total Employees <span class="count">42</span></div>
+                <div class="stat-card a-purple">Departments <span class="count">8</span></div>
+                <div class="stat-card a-gold">Pending Leaves <span class="count">5</span></div>
+                <div class="stat-card a-cyan">Active Tasks <span class="count">12</span></div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="glass-box">
+                    <h3><i class="fa fa-bolt"></i> Quick Management</h3>
+                    <div class="action-grid">
+                        <a href="add-employee.html" class="action-card admin-act1">➕ Add Employee</a>
+                        <a href="broadcast.html" class="action-card admin-act2">📢 Send Broadcast</a>
+                        <a href="backup.html" class="action-card admin-act3">💾 System Backup</a>
+                    </div>
+                </div>
+
+                <div class="glass-box announcement-container">
+                    <h3><i class="fa fa-bullhorn"></i> Broadcast Announcement</h3>
+                    <textarea id="broadcastMsg" placeholder="Type a message to all employees..." class="admin-input"></textarea>
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button onclick="sendBroadcast()" class="btn-admin primary">Broadcast Now</button>
+                        <button onclick="clearHistory()" class="btn-admin secondary">Clear Logs</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+<script>
+    function sendBroadcast() {
+        const msg = document.getElementById("broadcastMsg").value;
+        if (!msg.trim()) return alert("Please type a message first!");
+
+        const announcement = {
+            id: Date.now(),
+            date: new Date().toLocaleString(),
+            text: msg
+        };
+
+        let list = JSON.parse(localStorage.getItem("globalAnnouncements")) || [];
+        list.unshift(announcement); // Add to top
+        if (list.length > 5) list.pop(); // Keep only last 5
+
+        localStorage.setItem("globalAnnouncements", JSON.stringify(list));
+        document.getElementById("broadcastMsg").value = "";
+        alert("Broadcast Sent Successfully!");
+    }
+
+    function clearAnnouncements() {
+        if(confirm("Delete all announcement history?")) {
+            localStorage.removeItem("globalAnnouncements");
+            alert("History Cleared.");
+        }
+    }
+</script>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // Simple count animation
+    const counters = document.querySelectorAll(".count");
+
+    counters.forEach(counter => {
+        let target = +counter.getAttribute("data-count");
+        let count = 0;
+
+        const update = () => {
+            if (count < target) {
+                count++;
+                counter.innerText = count;
+                setTimeout(update, 80);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        update();
+    });
+</script>
+
+</body>
+</html>

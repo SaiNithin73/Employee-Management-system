@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Status - Employee MS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Employee dashboard.css">
+    <style>
+        /* Unique Table Styling for Glass Look */
+        .status-container {
+            margin-top: 10px;
+        }
+
+        .glass-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            font-size: 15px;
+        }
+
+        .glass-table th {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .status-approved {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .status-rejected {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+    </style>
+</head>
+<body onload="loadStatusPage()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="employee intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">Employee <span>MS</span></div>
+        <div class="user-info">
+            Welcome: <span id="empName">John</span> | 
+            <a href="logout.html" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="Employee dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="apply leave.html">✍ Apply Leave</a>
+            <a href="leave status.html" class="active">📅 Leave Status</a>
+            <a href="salary.html">💰 Salary</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="employee-task.html">📋 My Tasks</a>
+            <a href="change_password.html">🔐 Password</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2>📅 My Leave History</h2>
+            </div>
+
+            <div class="glass-box status-container">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Leave Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statusTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function loadStatusPage() {
+            const leaves = JSON.parse(localStorage.getItem("leaveRequests")) || [];
+            const tableBody = document.getElementById("statusTableBody");
+            
+            // Using "John" as default or fetching from storage
+            const employeeName = localStorage.getItem("employeeName") || "John"; 
+            document.getElementById("empName").innerText = employeeName;
+
+            tableBody.innerHTML = "";
+
+            const myLeaves = leaves.filter(leave => leave.employee === employeeName);
+
+            if (myLeaves.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:40px; opacity:0.5;">No leave applications found.</td></tr>`;
+                return;
+            }
+
+            myLeaves.reverse().forEach(leave => {
+                const status = leave.status || "Pending";
+                const statusClass = "status-" + status.toLowerCase();
+
+                tableBody.innerHTML += `
+                <tr>
+                    <td><i class="fa fa-file-alt" style="margin-right:10px; color:#00d2ff;"></i>${leave.type}</td>
+                    <td>${leave.from}</td>
+                    <td>${leave.to}</td>
+                    <td><span class="status-badge ${statusClass}">${status}</span></td>
+                </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Records - Employee MS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Employee dashboard.css">
+    <style>
+        /* Unique Table Styling for Attendance */
+        .attendance-container {
+            margin-top: 10px;
+        }
+
+        .glass-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            font-size: 15px;
+        }
+
+        .glass-table th {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: #00d2ff;
+        }
+
+        .glass-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Status colors for attendance rows */
+        .text-success { color: #28a745; font-weight: bold; }
+        .text-warning { color: #ffc107; font-weight: bold; }
+        
+        .duration-tag {
+            background: rgba(0, 210, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body onload="loadAttendance()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="employee intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">Employee <span>MS</span></div>
+        <div class="user-info">
+            Welcome: <span id="empName">John</span> | 
+            <a href="logout.html" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="Employee dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="apply leave.html">✍ Apply Leave</a>
+            <a href="leave status.html">📅 Leave Status</a>
+            <a href="salary.html">💰 Salary</a>
+            <a href="attendance.html" class="active">📊 Attendance</a>
+            <a href="employee-task.html">📋 My Tasks</a>
+            <a href="change_password.html">🔐 Password</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2>📊 Attendance History</h2>
+            </div>
+
+            <div class="glass-box attendance-container">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Clock In</th>
+                            <th>Clock Out</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function loadAttendance() {
+            const attendanceBody = document.getElementById("attendanceBody");
+            const logs = JSON.parse(localStorage.getItem("attendanceLogs")) || [];
+            const employeeName = localStorage.getItem("employeeName") || "John";
+            document.getElementById("empName").innerText = employeeName;
+
+            attendanceBody.innerHTML = "";
+
+            if (logs.length === 0) {
+                attendanceBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; opacity:0.5;">No attendance records found.</td></tr>`;
+                return;
+            }
+
+            // Show latest logs first
+            logs.reverse().forEach(log => {
+                let duration = "--";
+                let status = "Present";
+                let statusClass = "text-success";
+
+                if (log.in && log.out) {
+                    const diff = new Date(`1/1/2021 ${log.out}`) - new Date(`1/1/2021 ${log.in}`);
+                    const hours = Math.floor(diff / 3600000);
+                    const minutes = Math.floor((diff % 3600000) / 60000);
+                    duration = `${hours}h ${minutes}m`;
+                } else {
+                    status = "In Progress";
+                    statusClass = "text-warning";
+                }
+
+                attendanceBody.innerHTML += `
+                    <tr>
+                        <td><i class="fa fa-calendar-day" style="margin-right:10px; color:#00d2ff;"></i>${log.date}</td>
+                        <td>${log.in || '--:--'}</td>
+                        <td>${log.out || '--:--'}</td>
+                        <td><span class="duration-tag">${duration}</span></td>
+                        <td><span class="${statusClass}">${status}</span></td>
+                    </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>

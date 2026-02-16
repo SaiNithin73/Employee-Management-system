@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Department Management | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <style>
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* Unique Glass Department Card */
+        .dept-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #3f51b5;
+        }
+
+        .dept-card i {
+            font-size: 50px;
+            color: #4dd0e1;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .dept-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .dept-card p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .dept-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #4dd0e1;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        /* Add Button for Admins */
+        .add-dept-btn {
+            background: #3f51b5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-dept-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Admin Control | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html" class="active"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2><i class="fa fa-building"></i> Department Management</h2>
+                <button class="add-dept-btn"><i class="fa fa-plus"></i> Add New Dept</button>
+            </div>
+
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <i class="fa fa-laptop-code"></i>
+                    <h3>IT Department</h3>
+                    <p>Handles software development, technical infrastructure, and internal security operations.</p>
+                    <div class="dept-stats">
+                        <span><i class="fa fa-users"></i> 15 Staff</span>
+                        <span><i class="fa fa-user-tie"></i> 1 Manager</span>
+                    </div>
+                </div>
+
+                <div class="dept-card">
+                    <i class="fa fa-handshake"></i>
+                    <h3>HR Department</h3>
+                    <p>Focuses on recruitment, employee relations, payroll compliance, and company culture.</p>
+                    <div class="dept-stats">
+                        <span><i class="fa fa-users"></i> 5 Staff</span>
+                        <span><i class="fa fa-user-tie"></i> 1 Manager</span>
+                    </div>
+                </div>
+
+                <div class="dept-card">
+                    <i class="fa fa-file-invoice-dollar"></i>
+                    <h3>Finance Department</h3>
+                    <p>Responsible for financial planning, budgeting, accounting, and expense management.</p>
+                    <div class="dept-stats">
+                        <span><i class="fa fa-users"></i> 8 Staff</span>
+                        <span><i class="fa fa-user-tie"></i> 1 Manager</span>
+                    </div>
+                </div>
+
+                <div class="dept-card">
+                    <i class="fa fa-ad"></i>
+                    <h3>Marketing</h3>
+                    <p>Manages brand awareness, social media campaigns, and customer outreach programs.</p>
+                    <div class="dept-stats">
+                        <span><i class="fa fa-users"></i> 12 Staff</span>
+                        <span><i class="fa fa-user-tie"></i> 1 Manager</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Settings | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <style>
+        .settings-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        /* Unique Styling for Settings Cards */
+        .settings-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .settings-card h3 {
+            color: #4dd0e1;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .setting-text b { display: block; color: #fff; margin-bottom: 3px; }
+        .setting-text span { font-size: 12px; color: #aaa; }
+
+        /* Form styling within settings */
+        .settings-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+        }
+
+        .btn-update-settings {
+            background: #3f51b5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-update-settings:hover {
+            background: #283593;
+            transform: scale(1.02);
+        }
+
+        /* Toggle Switch Styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 45px;
+            height: 24px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.1);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #3f51b5; }
+        input:checked + .slider:before { transform: translateX(21px); }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Admin Settings | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="settings.html" class="active"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2><i class="fa fa-sliders"></i> Control Panel & Preferences</h2>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h3><i class="fa fa-lock"></i> Security & Password</h3>
+                    <form class="settings-form">
+                        <input type="password" placeholder="Current Password">
+                        <input type="password" placeholder="New Password">
+                        <input type="password" placeholder="Confirm New Password">
+                        <button type="button" class="btn-update-settings">Update Password</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fa fa-toggle-on"></i> System Preferences</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <b>Email Notifications</b>
+                            <span>Get alerts for new leave requests</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <b>Maintenance Mode</b>
+                            <span>Lock system for employee access</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <b>Auto-Backup</b>
+                            <span>Daily backup of employee records</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

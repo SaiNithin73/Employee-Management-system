@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Staff | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <style>
+        /* 1. Styled Register Employee Button */
+        .add-emp-btn {
+            background: linear-gradient(135deg, #3f51b5, #1a237e);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .add-emp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(63, 81, 181, 0.5);
+            filter: brightness(1.2);
+        }
+
+        /* 2. Attractive Glass Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 24px;
+            width: 95%;
+            max-width: 500px;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: #4dd0e1;
+            letter-spacing: 1px;
+        }
+
+        /* 3. Form Input Styling */
+        .admin-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #aaa;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .admin-form input, .admin-form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .admin-form input:focus, .admin-form select:focus {
+            border-color: #4dd0e1;
+            background: rgba(0, 0, 0, 0.6);
+            outline: none;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #4dd0e1, #00acc1);
+            color: #002d33;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+     
+
+    /* 1. HIGH-END ACTION BUTTON STYLING */
+    .btn-action {
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        backdrop-filter: blur(5px);
+        margin: 0 5px;
+    }
+
+    /* Edit Button - Golden Amber Glass */
+    .btn-edit {
+        background: rgba(251, 192, 45, 0.15);
+        color: #fbc02d;
+    }
+
+    .btn-edit:hover {
+        background: #fbc02d;
+        color: #000;
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 8px 15px rgba(251, 192, 45, 0.3);
+    }
+
+    /* Delete Button - Ruby Red Glass */
+    .btn-delete {
+        background: rgba(229, 57, 53, 0.15);
+        color: #e53935;
+    }
+
+    .btn-delete:hover {
+        background: #e53935;
+        color: #fff;
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 8px 15px rgba(229, 57, 53, 0.3);
+    }
+
+    /* 2. TABLE STATUS BADGE ENHANCEMENT */
+    .status-pill {
+        background: rgba(77, 208, 225, 0.1);
+        color: #4dd0e1;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid rgba(77, 208, 225, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* 3. ALIGNMENT FIX FOR ACTION COLUMN */
+    .action-cell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body onload="renderEmployees()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Admin Control | 
+            <a href="logout.html" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html" class="active"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header" style="display:flex; justify-content: space-between; align-items: center;">
+                <h2><i class="fa fa-users-gear"></i> Employee Directory</h2>
+                <button class="add-emp-btn" onclick="openModal()">
+                    <i class="fa fa-user-plus"></i> Register Employee
+                </button>
+            </div>
+
+            <div class="glass-box">
+                <table class="admin-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(255,255,255,0.1); color: #4dd0e1;">
+                            <th style="padding: 15px;">Employee Name</th>
+                            <th>ID</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="empModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Register Employee</h3>
+                <i class="fa fa-times" onclick="closeModal()" style="cursor:pointer; color: #aaa;"></i>
+            </div>
+            <form class="admin-form" id="employeeForm">
+                <input type="hidden" id="editIndex">
+                
+                <label>Full Name</label>
+                <input type="text" id="empNameInput" placeholder="e.g. John Doe" required>
+                
+                <label>Employee ID</label>
+                <input type="text" id="empIdInput" placeholder="e.g. #EMP101" required>
+                
+                <label>Assign Department</label>
+                <select id="empDeptInput" required>
+                    <option value="HR Department">HR Department</option>
+                    <option value="IT Department">IT Department</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option> </select>
+                
+                <label>Job Designation</label>
+                <input type="text" id="empRoleInput" placeholder="e.g. Senior Developer" required>
+                
+                <button type="submit" class="btn-save">Confirm & Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // CRUD Logic (Persistence via LocalStorage)
+        let employees = JSON.parse(localStorage.getItem("employeesList")) || [];
+
+        function openModal(index = null) {
+            const modal = document.getElementById("empModal");
+            modal.style.display = "flex";
+            
+            if (index !== null) {
+                document.getElementById("modalTitle").innerText = "Update Details";
+                document.getElementById("editIndex").value = index;
+                document.getElementById("empNameInput").value = employees[index].name;
+                document.getElementById("empIdInput").value = employees[index].id;
+                document.getElementById("empDeptInput").value = employees[index].dept;
+                document.getElementById("empRoleInput").value = employees[index].role;
+            } else {
+                document.getElementById("employeeForm").reset();
+                document.getElementById("editIndex").value = "";
+                document.getElementById("modalTitle").innerText = "Register Employee";
+            }
+        }
+
+        function closeModal() { document.getElementById("empModal").style.display = "none"; }
+
+        document.getElementById("employeeForm").onsubmit = function(e) {
+            e.preventDefault();
+            const index = document.getElementById("editIndex").value;
+            const newEmp = {
+                name: document.getElementById("empNameInput").value,
+                id: document.getElementById("empIdInput").value,
+                dept: document.getElementById("empDeptInput").value,
+                role: document.getElementById("empRoleInput").value,
+                status: "Active"
+            };
+
+            if (index === "") employees.push(newEmp);
+            else employees[index] = newEmp;
+
+            localStorage.setItem("employeesList", JSON.stringify(employees));
+            renderEmployees();
+            closeModal();
+        };
+
+        function deleteEmployee(index) {
+            if(confirm("Permanently delete this employee?")) {
+                employees.splice(index, 1);
+                localStorage.setItem("employeesList", JSON.stringify(employees));
+                renderEmployees();
+            }
+        }
+
+        
+        // UPDATED RENDER FUNCTION WITH NEW STYLES
+    function renderEmployees() {
+        const tbody = document.getElementById("employeeTableBody");
+        if (employees.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:40px; color:#aaa;">No employees registered yet.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = employees.map((emp, index) => `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.3s;">
+                <td style="padding: 18px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:35px; height:35px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.2);">
+                            <i class="fa fa-user" style="font-size:14px; color:#4dd0e1;"></i>
+                        </div>
+                        <span style="font-weight:500;">${emp.name}</span>
+                    </div>
+                </td>
+                <td style="color:#aaa;">${emp.id}</td>
+                <td><span style="opacity:0.8;">${emp.dept}</span></td>
+                <td><span style="opacity:0.8;">${emp.role}</span></td>
+                <td><span class="status-pill">${emp.status}</span></td>
+                <td>
+                    <div class="action-cell">
+                        <button class="btn-action btn-edit" onclick="openModal(${index})" title="Edit Employee">
+                            <i class="fa fa-pencil-alt"></i>
+                        </button>
+                        <button class="btn-action btn-delete" onclick="deleteEmployee(${index})" title="Delete Employee">
+                            <i class="fa fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+    </script>
+</body>
+</html>

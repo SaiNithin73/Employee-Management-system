@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Details - Employee MS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Employee dashboard.css">
+    <style>
+        /* Unique styling for Salary Payslip Card */
+        .salary-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .salary-card {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .salary-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .salary-header h3 {
+            color: #00d2ff;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .salary-header p {
+            color: #ccc;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .salary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 1.1rem;
+        }
+
+        .salary-row span:first-child {
+            color: #bbb;
+        }
+
+        .salary-row span:last-child {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .total-row {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #00d2ff !important;
+        }
+
+        .download-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            background: #009688;
+            border-color: #009688;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="employee intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">Employee <span>MS</span></div>
+        <div class="user-info">
+            Welcome: <span id="empName">John</span> | 
+            <a href="logout.html" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="Employee dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="apply leave.html">✍ Apply Leave</a>
+            <a href="leave status.html">📅 Leave Status</a>
+            <a href="salary.html" class="active">💰 Salary</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="employee-task.html">📋 My Tasks</a>
+            <a href="change_password.html">🔐 Password</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2>💰 Monthly Payslip</h2>
+            </div>
+
+            <div class="salary-container">
+                <div class="salary-card">
+                    <div class="salary-header">
+                        <h3>Earnings Statement</h3>
+                        <p>Month: January 2025</p>
+                    </div>
+
+                    <div class="salary-row">
+                        <span>Basic Salary</span>
+                        <span>₹30,000</span>
+                    </div>
+
+                    <div class="salary-row">
+                        <span>HRA (House Rent)</span>
+                        <span>₹2,500</span>
+                    </div>
+
+                    <div class="salary-row">
+                        <span>Medical Allowance</span>
+                        <span>₹1,500</span>
+                    </div>
+
+                    <div class="salary-row">
+                        <span>Conveyance</span>
+                        <span>₹1,000</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Net Salary</span>
+                        <span>₹35,000</span>
+                    </div>
+
+                    <button class="download-btn" onclick="window.print()">
+                        <i class="fa fa-download"></i> Download Payslip
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Set name from localStorage
+        document.getElementById("empName").innerText = localStorage.getItem("employeeName") || "Employee";
+    </script>
+</body>
+</html>

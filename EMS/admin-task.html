@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Management | Admin Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <style>
+        .task-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        /* 1. Command Form Styling */
+        .task-form-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            height: fit-content;
+        }
+
+        .task-form-card h3 {
+            color: #4dd0e1;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .btn-assign {
+            width: 100%;
+            padding: 14px;
+            background: #3f51b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-assign:hover {
+            background: #283593;
+            transform: translateY(-2px);
+        }
+
+        /* 2. Task List Styling */
+        .task-list-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-task-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .admin-task-card:hover {
+            border-color: #3f51b5;
+            background: rgba(63, 81, 181, 0.1);
+        }
+
+        .status-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(251, 192, 45, 0.2); color: #fbc02d; border: 1px solid #fbc02d; }
+        .status-completed { background: rgba(40, 167, 69, 0.2); color: #28a745; border: 1px solid #28a745; }
+
+        @media (max-width: 1000px) {
+            .task-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body onload="renderTasks()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Ops Admin | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="admin-task.html" class="active"><i class="fa fa-list-check"></i> Task Manager</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2><i class="fa fa-tasks"></i> Operational Task Assignments</h2>
+            </div>
+
+            <div class="task-layout">
+                <div class="task-form-card">
+                    <h3><i class="fa fa-plus-circle"></i> Create New Task</h3>
+                    <div class="input-group">
+                        <label>Assignee Email</label>
+                        <input type="email" id="taskEmp" placeholder="employee@gmail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Project Alpha - Phase 1">
+                    </div>
+                    <div class="input-group">
+                        <label>Instructions</label>
+                        <textarea id="taskDesc" rows="4" placeholder="Brief details about the task..."></textarea>
+                    </div>
+                    <button class="btn-assign" onclick="assignTask()">Dispatch Task</button>
+                </div>
+
+                <div class="task-list-container">
+                    <h3 style="margin-bottom: 20px; color: #4dd0e1;">Current Assignments</h3>
+                    <div id="adminTaskContainer">
+                        </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function assignTask() {
+            const emp = document.getElementById("taskEmp").value;
+            const title = document.getElementById("taskTitle").value;
+            const desc = document.getElementById("taskDesc").value;
+
+            if(!emp || !title) return alert("Please specify an assignee and a title.");
+
+            const task = { 
+                id: Date.now(), 
+                assignee: emp, 
+                title: title, 
+                desc: desc, 
+                status: "Pending" 
+            };
+
+            let tasks = JSON.parse(localStorage.getItem("allTasks")) || [];
+            tasks.unshift(task); // Newest at top
+            localStorage.setItem("allTasks", JSON.stringify(tasks));
+            
+            document.getElementById("taskEmp").value = "";
+            document.getElementById("taskTitle").value = "";
+            document.getElementById("taskDesc").value = "";
+            
+            renderTasks();
+            alert("Task successfully assigned.");
+        }
+
+        function renderTasks() {
+            const container = document.getElementById("adminTaskContainer");
+            const tasks = JSON.parse(localStorage.getItem("allTasks")) || [];
+            
+            if(tasks.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.5;">No active tasks found.</div>`;
+                return;
+            }
+
+            container.innerHTML = tasks.map(t => `
+                <div class="admin-task-card">
+                    <div>
+                        <strong style="color: #fff; font-size: 16px;">${t.title}</strong>
+                        <div style="font-size: 13px; color: #4dd0e1; margin: 4px 0;">To: ${t.assignee}</div>
+                        <p style="font-size: 13px; opacity: 0.7; color: #eee;">${t.desc}</p>
+                    </div>
+                    <span class="status-pill status-${t.status.toLowerCase()}">${t.status}</span>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leave Requests | Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="admin dashboard.css">
+
+<style>
+    /* Unique Table Styling for Leave Requests */
+    .request-container {
+        margin-top: 10px;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: white;
+        font-size: 14px;
+    }
+
+    .admin-table th {
+        background: rgba(63, 81, 181, 0.2);
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        color: #4dd0e1;
+        text-transform: uppercase;
+    }
+
+    .admin-table td {
+        padding: 18px 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-table tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Attractive Decision Buttons */
+    .btn-decision {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: 10px;
+    }
+
+    .approve {
+        background: rgba(40, 167, 69, 0.2);
+        color: #28a745;
+        border: 1px solid #28a745;
+    }
+
+    .approve:hover {
+        background: #28a745;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .reject {
+        background: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+        border: 1px solid #dc3545;
+    }
+
+    .reject:hover {
+        background: #dc3545;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+    }
+
+    .emp-meta {
+        font-size: 12px;
+        color: #aaa;
+        display: block;
+        margin-top: 4px;
+    }
+</style>
+</head>
+
+<body onload="loadLeaves()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Admin Control | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html" class="active"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2><i class="fa fa-envelope-open-text"></i> Incoming Leave Requests</h2>
+            </div>
+
+            <div class="glass-box request-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Employee Details</th>
+                            <th>Type</th>
+                            <th>Duration</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaveRequestTable">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+<script>
+function loadLeaves() {
+    const table = document.getElementById("leaveRequestTable");
+    // Always fetch fresh data from localStorage
+    const leaves = JSON.parse(localStorage.getItem("leaveRequests")) || [];
+    
+    // Filter only pending requests
+    const pendingLeaves = leaves.filter(l => l.status === "Pending");
+
+    table.innerHTML = ""; // Clear existing rows
+
+    if (pendingLeaves.length === 0) {
+        table.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:50px; opacity:0.5;">No pending leave requests found.</td></tr>`;
+        return;
+    }
+
+    pendingLeaves.forEach((leave) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>
+                <strong style="font-size:15px;">${leave.employee}</strong>
+                <span class="emp-meta">Reason: ${leave.reason}</span>
+            </td>
+            <td><span style="color:#00d2ff;">${leave.type}</span></td>
+            <td>
+                <div>${leave.from}</div>
+                <div style="font-size:11px; opacity:0.6;">to</div>
+                <div>${leave.to}</div>
+            </td>
+            <td>
+                <button class="btn-decision approve" onclick="updateStatus('${leave.id}', 'Approved')">
+                    <i class="fa fa-check"></i> Approve
+                </button>
+                <button class="btn-decision reject" onclick="updateStatus('${leave.id}', 'Rejected')">
+                    <i class="fa fa-times"></i> Reject
+                </button>
+            </td>
+        `;
+        table.appendChild(row);
+    });
+}
+
+function updateStatus(leaveId, newStatus) {
+    let leaves = JSON.parse(localStorage.getItem("leaveRequests")) || [];
+    
+    // Update the specific leave request
+    leaves = leaves.map(leave => {
+        if (String(leave.id) === String(leaveId)) {
+            leave.status = newStatus;
+        }
+        return leave;
+    });
+
+    localStorage.setItem("leaveRequests", JSON.stringify(leaves));
+    alert(`Leave request has been ${newStatus}.`);
+    loadLeaves(); // Re-render table to remove the processed request
+}
+</script>
+</body>
+</html>

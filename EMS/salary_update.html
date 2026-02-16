@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Salary | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <style>
+        .salary-update-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .salary-form-card {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .salary-form-card i.main-icon {
+            font-size: 60px;
+            color: #4ade80; /* Success Green */
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .salary-form-card h3 {
+            color: #00d2ff;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3f51b5;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-update {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #052e16;
+            border: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(74, 222, 128, 0.3);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Financial Admin | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html" class="active"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2><i class="fa fa-money-bill-transfer"></i> Salary & Payroll Management</h2>
+            </div>
+
+            <div class="salary-update-container">
+                <div class="salary-form-card">
+                    <i class="fa fa-circle-check main-icon"></i>
+                    <h3>Update Employee Salary</h3>
+                    
+                    <form id="salaryForm">
+                        <div class="form-group">
+                            <label>Select Employee</label>
+                            <select id="employeeSelect" required>
+                                <option value="">Loading Employees...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Basic Salary (₹)</label>
+                            <input type="number" id="newSalary" placeholder="Enter amount" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Effective Date</label>
+                            <input type="date" id="effectiveDate" required>
+                        </div>
+
+                        <button type="submit" class="btn-update">Update Payroll</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Load employees from LocalStorage to populate the dropdown
+        document.addEventListener("DOMContentLoaded", () => {
+            const select = document.getElementById("employeeSelect");
+            const employees = JSON.parse(localStorage.getItem("employeesList")) || [];
+            
+            if (employees.length === 0) {
+                select.innerHTML = '<option value="">No Employees Found</option>';
+            } else {
+                select.innerHTML = '<option value="">Choose Employee</option>' + 
+                    employees.map(emp => `<option value="${emp.id}">${emp.name} (${emp.id})</option>`).join('');
+            }
+        });
+
+        document.getElementById("salaryForm").onsubmit = function(e) {
+            e.preventDefault();
+            alert("Salary records updated successfully!");
+            // Add your logic to save salary changes to LocalStorage here
+        };
+    </script>
+</body>
+</html>

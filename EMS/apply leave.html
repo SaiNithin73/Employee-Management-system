@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Apply Leave - Employee MS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Employee dashboard.css">
+    <style>
+        /* Unique styling for the Leave Form */
+        .form-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .leave-form-card {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .leave-form-card h3 {
+            margin-bottom: 25px;
+            color: #00d2ff;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #eee;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: #00d2ff;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #009688, #00695c);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 150, 136, 0.4);
+            filter: brightness(1.1);
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+    </style>
+</head>
+<body>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="employee intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">Employee <span>MS</span></div>
+        <div class="user-info">
+            Welcome: <span id="empName">John</span> | 
+            <a href="logout.html" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="Employee dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="apply leave.html" class="active">✍ Apply Leave</a>
+            <a href="leave status.html">📅 Leave Status</a>
+            <a href="salary.html">💰 Salary</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="employee-task.html">📋 My Tasks</a>
+            <a href="change_password.html">🔐 Password</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2>✍ Apply Leave</h2>
+            </div>
+
+            <div class="form-container">
+                <div class="leave-form-card">
+                    <h3>Leave Request Form</h3>
+                    <form id="leaveForm">
+                        <div class="form-group">
+                            <label>Leave Type</label>
+                            <select id="leaveType" required>
+                                <option value="">Select Type</option>
+                                <option value="Sick Leave">Sick Leave</option>
+                                <option value="Casual Leave">Casual Leave</option>
+                                <option value="Emergency Leave">Emergency Leave</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 15px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>From Date</label>
+                                <input type="date" id="fromDate" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>To Date</label>
+                                <input type="date" id="toDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Reason for Leave</label>
+                            <textarea id="reason" placeholder="Please describe your reason..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+       document.getElementById("leaveForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const leaveType = document.getElementById("leaveType").value;
+    const fromDate  = document.getElementById("fromDate").value;
+    const toDate    = document.getElementById("toDate").value;
+    const reason    = document.getElementById("reason").value;
+    
+    // Ensure we have a name, otherwise use "Anonymous Employee"
+    const currentEmp = localStorage.getItem("employeeName") || "John";
+
+    if (new Date(fromDate) > new Date(toDate)) {
+        alert("The 'From Date' cannot be later than the 'To Date'.");
+        return;
+    }
+
+    const leave = {
+        id: Date.now().toString(), // Store ID as a string for easier comparison
+        employee: currentEmp,
+        type: leaveType,
+        from: fromDate,
+        to: toDate,
+        reason: reason,
+        status: "Pending", // Match exactly with Admin filter
+        appliedOn: new Date().toLocaleDateString()
+    };
+
+    const leaves = JSON.parse(localStorage.getItem("leaveRequests")) || [];
+    leaves.push(leave);
+    localStorage.setItem("leaveRequests", JSON.stringify(leaves));
+
+    alert("Leave Application Submitted Successfully!");
+    window.location.href = "leave status.html";
+});
+    </script>
+</body>
+</html>

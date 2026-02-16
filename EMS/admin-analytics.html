@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Analytics | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .chart-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            height: 100%;
+        }
+
+        .chart-card h3 {
+            color: #4dd0e1;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Scrollable content fix */
+        .content {
+            overflow-y: auto;
+            height: calc(100vh - 65px);
+        }
+    </style>
+</head>
+<body onload="renderAdminCharts()">
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="admin intro.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="logo">EMS <span>ADMIN</span></div>
+        <div class="user-info">
+            <i class="fa fa-user-shield"></i> Data Admin | 
+            <a href="logout.html" style="color: white; text-decoration: none; margin-left: 10px;">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="sidebar">
+            <a href="admin dashboard.html"><i class="fa fa-chart-pie"></i> Dashboard</a>
+            <a href="department.html"><i class="fa fa-building"></i> Departments</a>
+            <a href="employee.html"><i class="fa fa-users"></i> Manage Staff</a>
+            <a href="leave_request.html"><i class="fa fa-envelope-open-text"></i> Leave Requests</a>
+            <a href="salary_update.html"><i class="fa fa-wallet"></i> Payroll</a>
+            <a href="admin-analytics.html" class="active"><i class="fa fa-chart-line"></i> Analytics</a>
+            <a href="settings.html"><i class="fa fa-cog"></i> Settings</a>
+        </nav>
+
+        <main class="content">
+            <div class="glass-box section-header">
+                <h2><i class="fa fa-microchip"></i> Advanced System Analytics</h2>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <h3><i class="fa fa-users-check"></i> Attendance Trend (Weekly)</h3>
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3><i class="fa fa-chart-pie"></i> Salary Expenditure by Dept</h3>
+                    <canvas id="salaryChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function renderAdminCharts() {
+            // Global Chart Colors
+            Chart.defaults.color = '#fff';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            // 1. Attendance Line Chart
+            const ctx1 = document.getElementById('attendanceChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    datasets: [{
+                        label: 'Present Count',
+                        data: [45, 48, 42, 50, 38, 20],
+                        borderColor: '#00d2ff',
+                        backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#00d2ff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.1)' } },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // 2. Salary Doughnut Chart
+            const ctx2 = document.getElementById('salaryChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['IT', 'HR', 'Marketing', 'Finance'],
+                    datasets: [{
+                        data: [50000, 20000, 15000, 30000],
+                        backgroundColor: [
+                            '#3f51b5', 
+                            '#4dd0e1', 
+                            '#e53935', 
+                            '#fbc02d'
+                        ],
+                        hoverOffset: 15,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20 } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
